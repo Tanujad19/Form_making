@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: white;
+            color: #333;
+            border: 2px solid #333;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sign Up Form</h1>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="Example@email.com"
+                    onchange="validateEmail()"
+                >
+                <div id="emailError" class="error-message">
+                    Make sure email is more than 3 characters and has @ and .
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Your Password"
+                    onchange="validatePassword()"
+                >
+                <div id="passwordError" class="error-message">
+                    Make sure password is more than 8 characters.
+                </div>
+            </div>
+
+            <div id="successMessage" class="success-message">
+                All good to go
+            </div>
+
+            <button type="button" class="submit-btn" onclick="handleSubmit()">
+                Submit
+            </button>
+        </form>
+    </div>
+
+    <script>
+        let isEmailValid = false;
+        let isPasswordValid = false;
+
+        function validateEmail() {
+            const emailInput = document.getElementById('email');
+            const emailValue = emailInput.value;
+            const emailError = document.getElementById('emailError');
+            const successMessage = document.getElementById('successMessage');
+
+            if (emailValue.length > 3 && emailValue.includes('@') && emailValue.includes('.')) {
+                emailError.classList.remove('show');
+                isEmailValid = true;
+            } else {
+                emailError.classList.add('show');
+                isEmailValid = false;
+            }
+
+            checkAndShowSuccess();
+        }
+
+        function validatePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordValue = passwordInput.value;
+            const passwordError = document.getElementById('passwordError');
+            const successMessage = document.getElementById('successMessage');
+
+            if (passwordValue.length > 8) {
+                passwordError.classList.remove('show');
+                isPasswordValid = true;
+            } else {
+                passwordError.classList.add('show');
+                isPasswordValid = false;
+            }
+
+            checkAndShowSuccess();
+        }
+
+        function checkAndShowSuccess() {
+            const successMessage = document.getElementById('successMessage');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+
+            if (isEmailValid && isPasswordValid) {
+                emailError.classList.remove('show');
+                passwordError.classList.remove('show');
+                successMessage.classList.add('show');
+            } else {
+                successMessage.classList.remove('show');
+            }
+        }
+
+        function handleSubmit() {
+            const confirmed = confirm('Are you sure you want to submit?');
+
+            if (confirmed) {
+                alert('Successful signup!');
+            } else {
+                document.getElementById('email').value = '';
+                document.getElementById('password').value = '';
+                document.getElementById('emailError').classList.remove('show');
+                document.getElementById('passwordError').classList.remove('show');
+                document.getElementById('successMessage').classList.remove('show');
+                isEmailValid = false;
+                isPasswordValid = false;
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
